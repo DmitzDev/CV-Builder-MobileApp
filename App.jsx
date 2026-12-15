@@ -2,15 +2,13 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
-import { Download, Edit3, Eye, FolderOpen } from 'lucide-react-native';
+import { Edit3, Eye, FolderOpen } from 'lucide-react-native';
 
 import { getTheme } from './src/theme/theme';
 import { getTrackConfig } from './src/data/careerTracks';
 import {
   createItemId,
   createProfileFromTrack,
-  emptyCVData,
-  normalizeCVData,
   normalizeSectionOrder,
 } from './src/data/sampleData';
 import {
@@ -27,19 +25,18 @@ import { exportProfileToDocx } from './src/utils/exportDocx';
 import IntroSplash from './src/components/IntroSplash/IntroSplash';
 import AppHeader from './src/components/AppHeader/AppHeader';
 import TrackPickerModal from './src/components/TrackPickerModal/TrackPickerModal';
+import ExportModal from './src/components/ExportModal/ExportModal';
 import ConfirmModal from './src/components/ConfirmModal/ConfirmModal';
 import Toast from './src/components/Toast/Toast';
 
 import HomeScreen from './src/screens/HomeScreen/HomeScreen';
 import EditorScreen from './src/screens/EditorScreen/EditorScreen';
 import PreviewScreen from './src/screens/PreviewScreen/PreviewScreen';
-import ExportScreen from './src/screens/ExportScreen/ExportScreen';
 
 const TABS = [
   { id: 'home', label: 'My CVs', Icon: FolderOpen },
   { id: 'editor', label: 'Editor', Icon: Edit3 },
   { id: 'preview', label: 'Preview', Icon: Eye },
-  { id: 'export', label: 'Export', Icon: Download },
 ];
 
 function MainApp() {
@@ -50,6 +47,7 @@ function MainApp() {
   const [profiles, setProfiles] = useState([]);
   const [activeId, setActiveId] = useState('');
   const [trackModal, setTrackModal] = useState({ visible: false, mode: 'new' });
+  const [exportModalOpen, setExportModalOpen] = useState(false);
   const [confirmState, setConfirmState] = useState(null);
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
@@ -228,29 +226,6 @@ function MainApp() {
     }
   };
 
-  const handleLoadSample = () => {
-    if (!activeProfile) return;
-    const track = getTrackConfig(activeProfile.trackId);
-    updateActiveProfile({
-      data: normalizeCVData(JSON.parse(JSON.stringify(track.sampleData))),
-    });
-    showToast(`Loaded ${track.shortName} sample data.`);
-  };
-
-  const handleClearDraft = () => {
-    if (!activeProfile) return;
-    setConfirmState({
-      title: 'Clear Current Draft?',
-      message: `All fields in "${activeProfile.name}" will be reset to blank.`,
-      confirmLabel: 'Clear',
-      onConfirm: () => {
-        updateActiveProfile({ data: normalizeCVData(emptyCVData) });
-        setConfirmState(null);
-        showToast('Draft cleared.');
-      },
-    });
-  };
-
   const styles = useMemo(
     () =>
       StyleSheet.create({
@@ -302,15 +277,26 @@ function MainApp() {
     [theme]
   );
 
+  const activeTrack = useMemo(
+    () => (activeProfile ? getTrackConfig(activeProfile.trackId) : null),
+    [activeProfile]
+  );
+
   return (
     <SafeAreaView style={styles.safe} edges={['top', 'bottom']}>
-      <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
+      <StatusBar
+        style={theme.mode === 'dark' ? 'light' : 'dark'}
+        backgroundColor={theme.bgSurface}
+      />
 
       {showSplash && <IntroSplash onFinish={() => setShowSplash(false)} />}
 
       <AppHeader
         theme={theme}
         activeProfileName={activeProfile?.name}
+        activeTrackLabel={activeTrack?.shortName}
+        onSwitchTrack={() => setTrackModal({ visible: true, mode: 'switch' })}
+        onOpenExport={activeProfile ? () => setExportModalOpen(true) : undefined}
         onToggleTheme={handleToggleTheme}
       />
 
@@ -351,20 +337,6 @@ function MainApp() {
             onUpdateProfile={updateActiveProfile}
           />
         )}
-
-        {ready && activeProfile && activeTab === 'export' && (
-          <ExportScreen
-            theme={theme}
-            profile={activeProfile}
-            onDownloadPdf={handleDownloadPdf}
-            onDownloadDocx={handleDownloadDocx}
-            onExportJson={handleExportJson}
-            onImportJson={handleImportJson}
-            onSwitchTrack={() => setTrackModal({ visible: true, mode: 'switch' })}
-            onLoadSample={handleLoadSample}
-            onClearDraft={handleClearDraft}
-          />
-        )}
       </View>
 
       {/* Clean Monochrome Bottom Navigation */}
@@ -390,9 +362,20 @@ function MainApp() {
       <TrackPickerModal
         visible={trackModal.visible}
         mode={trackModal.mode}
+        activeTrackId={activeProfile?.trackId}
         theme={theme}
         onSelectTrack={handleSelectTrack}
         onClose={() => setTrackModal({ visible: false, mode: 'new' })}
+      />
+
+      <ExportModal
+        visible={exportModalOpen}
+        theme={theme}
+        profile={activeProfile}
+        onDownloadPdf={handleDownloadPdf}
+        onDownloadDocx={handleDownloadDocx}
+        onExportJson={handleExportJson}
+        onClose={() => setExportModalOpen(false)}
       />
 
       <ConfirmModal

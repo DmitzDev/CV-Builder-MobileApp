@@ -4,7 +4,7 @@ export const createStyles = (theme) =>
   StyleSheet.create({
     backdrop: {
       flex: 1,
-      backgroundColor: 'rgba(9, 9, 11, 0.56)',
+      backgroundColor: theme.backdrop,
       justifyContent: 'flex-end',
     },
     sheet: {
@@ -91,6 +91,11 @@ export const createStyles = (theme) =>
       padding: 14,
       backgroundColor: theme.bgSubtle,
     },
+    cardActive: {
+      borderWidth: 1.5,
+      borderColor: theme.activeBorder,
+      backgroundColor: theme.activeSurface,
+    },
     cardTop: {
       flexDirection: 'row',
       alignItems: 'center',
@@ -110,10 +115,18 @@ export const createStyles = (theme) =>
       borderWidth: 1,
       borderColor: theme.border,
     },
+    badgeActive: {
+      backgroundColor: theme.primaryBg,
+      borderColor: theme.primaryBg,
+    },
     badgeText: {
       fontSize: 10.5,
       fontWeight: '700',
       color: theme.inkMuted,
+    },
+    badgeTextActive: {
+      color: theme.primaryText,
+      fontWeight: '800',
     },
     cardDesc: {
       fontSize: 12.5,

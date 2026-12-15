@@ -30,40 +30,20 @@ export default function PreviewScreen({
 }) {
   const styles = createStyles(theme);
   const [showMoreStyles, setShowMoreStyles] = useState(false);
-  const [pageCount, setPageCount] = useState(1);
 
   const html = useMemo(
-    () => generateCVHtml(profile, { previewMode: true }),
-    [profile]
+    () =>
+      generateCVHtml(profile, {
+        previewMode: true,
+        darkCanvas: theme.mode === 'dark',
+        zoomFactor: 1,
+      }),
+    [profile, theme.mode]
   );
-
-  const handleMessage = (event) => {
-    try {
-      const msg = JSON.parse(event.nativeEvent.data);
-      if (msg?.type === 'metrics' && typeof msg.pages === 'number') {
-        setPageCount(msg.pages);
-      }
-    } catch {
-      // Ignore non-JSON messages
-    }
-  };
 
   return (
     <View style={styles.container}>
       <View style={styles.controlsBar}>
-        <View style={styles.topMetaRow}>
-          <View style={styles.pageBadge}>
-            <Text style={styles.pageBadgeText}>
-              A4 • {pageCount} {pageCount === 1 ? 'Page' : 'Pages'}
-            </Text>
-          </View>
-          <Pressable onPress={() => setShowMoreStyles((v) => !v)}>
-            <Text style={styles.toggleStyleBtn}>
-              {showMoreStyles ? 'Hide Font & Spacing ▲' : 'Font & Spacing ▾'}
-            </Text>
-          </Pressable>
-        </View>
-
         {/* 4 HR-Friendly Templates */}
         <View style={styles.chipRow}>
           {TEMPLATES.map((t) => {
@@ -81,6 +61,15 @@ export default function PreviewScreen({
             );
           })}
         </View>
+
+        <Pressable
+          style={styles.toggleRow}
+          onPress={() => setShowMoreStyles((v) => !v)}
+        >
+          <Text style={styles.toggleStyleBtn}>
+            {showMoreStyles ? 'Hide Font & Spacing ▲' : 'Font & Spacing ▾'}
+          </Text>
+        </Pressable>
 
         {showMoreStyles && (
           <>
@@ -129,8 +118,9 @@ export default function PreviewScreen({
           source={{ html }}
           style={styles.webview}
           scalesPageToFit={false}
-          onMessage={handleMessage}
+          textZoom={100}
           showsVerticalScrollIndicator={false}
+          showsHorizontalScrollIndicator={false}
         />
       </View>
     </View>

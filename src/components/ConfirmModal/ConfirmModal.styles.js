@@ -4,7 +4,7 @@ export const createStyles = (theme) =>
   StyleSheet.create({
     backdrop: {
       flex: 1,
-      backgroundColor: 'rgba(9, 9, 11, 0.56)',
+      backgroundColor: theme.backdrop,
       alignItems: 'center',
       justifyContent: 'center',
       padding: 24,
@@ -52,7 +52,7 @@ export const createStyles = (theme) =>
       paddingHorizontal: 16,
       paddingVertical: 10,
       borderRadius: 9,
-      backgroundColor: theme.danger,
+      backgroundColor: theme.dangerBg,
     },
     confirmText: {
       fontSize: 13.5,

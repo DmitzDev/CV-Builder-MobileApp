@@ -65,7 +65,7 @@ export const createStyles = (theme) =>
       gap: 6,
       backgroundColor: theme.bgSubtle,
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: theme.borderStrong,
       paddingHorizontal: 14,
       paddingVertical: 12,
       borderRadius: 10,
@@ -92,8 +92,9 @@ export const createStyles = (theme) =>
       gap: 10,
     },
     cardActive: {
-      borderColor: theme.ink,
+      borderColor: theme.activeBorder,
       borderWidth: 1.5,
+      backgroundColor: theme.activeSurface,
     },
     cardTop: {
       flexDirection: 'row',
@@ -140,7 +141,7 @@ export const createStyles = (theme) =>
       borderRadius: 8,
       backgroundColor: theme.bgSubtle,
       borderWidth: 1,
-      borderColor: theme.border,
+      borderColor: theme.borderStrong,
     },
     openBtnText: {
       fontSize: 12.5,

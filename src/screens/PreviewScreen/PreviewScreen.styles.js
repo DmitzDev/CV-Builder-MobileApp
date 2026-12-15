@@ -14,23 +14,8 @@ export const createStyles = (theme) =>
       paddingVertical: 10,
       gap: 8,
     },
-    topMetaRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-    },
-    pageBadge: {
-      paddingHorizontal: 9,
-      paddingVertical: 3,
-      borderRadius: 99,
-      backgroundColor: theme.badgeBg,
-      borderWidth: 1,
-      borderColor: theme.border,
-    },
-    pageBadgeText: {
-      fontSize: 11,
-      fontWeight: '800',
-      color: theme.ink,
+    toggleRow: {
+      alignSelf: 'flex-end',
     },
     toggleStyleBtn: {
       fontSize: 12,
@@ -72,10 +57,10 @@ export const createStyles = (theme) =>
     },
     webWrap: {
       flex: 1,
-      backgroundColor: '#e4e4e7',
+      backgroundColor: theme.canvasBg,
     },
     webview: {
       flex: 1,
-      backgroundColor: '#e4e4e7',
+      backgroundColor: theme.canvasBg,
     },
   });

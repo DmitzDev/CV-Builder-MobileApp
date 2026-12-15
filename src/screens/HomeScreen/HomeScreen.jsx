@@ -86,7 +86,7 @@ export default function HomeScreen({
                   value={renameText}
                   onChangeText={setRenameText}
                   placeholder="Draft name"
-                  placeholderTextColor={theme.inkMuted}
+                  placeholderTextColor={theme.inkPlaceholder}
                   autoFocus
                   onSubmitEditing={() => commitRename(profile.id)}
                 />

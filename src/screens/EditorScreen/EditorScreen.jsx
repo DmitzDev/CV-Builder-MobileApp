@@ -216,6 +216,10 @@ export default function EditorScreen({
                     <Switch
                       value={Boolean(data.personal.showPhoto)}
                       onValueChange={(v) => updatePersonal('showPhoto', v)}
+                      trackColor={{ false: theme.borderStrong, true: theme.primaryBg }}
+                      thumbColor={
+                        data.personal.showPhoto ? theme.primaryText : theme.inkMuted
+                      }
                     />
                   </View>
                 </View>
@@ -228,7 +232,7 @@ export default function EditorScreen({
                   value={data.personal.fullName}
                   onChangeText={(v) => updatePersonal('fullName', v)}
                   placeholder={track.placeholders?.fullName || 'Your Full Name'}
-                  placeholderTextColor={theme.inkMuted}
+                  placeholderTextColor={theme.inkPlaceholder}
                 />
               </View>
 
@@ -239,7 +243,7 @@ export default function EditorScreen({
                   value={data.personal.jobTitle}
                   onChangeText={(v) => updatePersonal('jobTitle', v)}
                   placeholder={track.placeholders?.jobTitle || 'Target Role'}
-                  placeholderTextColor={theme.inkMuted}
+                  placeholderTextColor={theme.inkPlaceholder}
                 />
               </View>
 
@@ -253,7 +257,7 @@ export default function EditorScreen({
                     keyboardType="email-address"
                     autoCapitalize="none"
                     placeholder="you@example.com"
-                    placeholderTextColor={theme.inkMuted}
+                    placeholderTextColor={theme.inkPlaceholder}
                   />
                 </View>
                 <View style={[styles.fieldGroup, styles.half]}>
@@ -264,7 +268,7 @@ export default function EditorScreen({
                     onChangeText={(v) => updatePersonal('phone', v)}
                     keyboardType="phone-pad"
                     placeholder="+63 9XX XXX XXXX"
-                    placeholderTextColor={theme.inkMuted}
+                    placeholderTextColor={theme.inkPlaceholder}
                   />
                 </View>
               </View>
@@ -276,7 +280,7 @@ export default function EditorScreen({
                   value={data.personal.location}
                   onChangeText={(v) => updatePersonal('location', v)}
                   placeholder="City, Country"
-                  placeholderTextColor={theme.inkMuted}
+                  placeholderTextColor={theme.inkPlaceholder}
                 />
               </View>
 
@@ -289,7 +293,7 @@ export default function EditorScreen({
                     onChangeText={(v) => updatePersonal('linkedin', v)}
                     autoCapitalize="none"
                     placeholder="linkedin.com/in/..."
-                    placeholderTextColor={theme.inkMuted}
+                    placeholderTextColor={theme.inkPlaceholder}
                   />
                 </View>
                 <View style={[styles.fieldGroup, styles.half]}>
@@ -300,7 +304,7 @@ export default function EditorScreen({
                     onChangeText={(v) => updatePersonal('website', v)}
                     autoCapitalize="none"
                     placeholder="github.com/..."
-                    placeholderTextColor={theme.inkMuted}
+                    placeholderTextColor={theme.inkPlaceholder}
                   />
                 </View>
               </View>
@@ -317,7 +321,7 @@ export default function EditorScreen({
                 value={data.personal.summary}
                 onChangeText={(v) => updatePersonal('summary', v)}
                 placeholder={track.placeholders?.summary || 'Write a concise 2-3 sentence summary...'}
-                placeholderTextColor={theme.inkMuted}
+                placeholderTextColor={theme.inkPlaceholder}
               />
             </View>
           </>
@@ -369,7 +373,7 @@ export default function EditorScreen({
                       value={item.role}
                       onChangeText={(v) => updateListItem('experience', idx, 'role', v)}
                       placeholder={track.placeholders?.expRole || 'Job Title / Role'}
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                     <View style={styles.row2}>
                       <TextInput
@@ -377,14 +381,14 @@ export default function EditorScreen({
                         value={item.company}
                         onChangeText={(v) => updateListItem('experience', idx, 'company', v)}
                         placeholder={track.placeholders?.expCompany || 'Company'}
-                        placeholderTextColor={theme.inkMuted}
+                        placeholderTextColor={theme.inkPlaceholder}
                       />
                       <TextInput
                         style={[styles.input, styles.half]}
                         value={item.location}
                         onChangeText={(v) => updateListItem('experience', idx, 'location', v)}
                         placeholder="Location"
-                        placeholderTextColor={theme.inkMuted}
+                        placeholderTextColor={theme.inkPlaceholder}
                       />
                     </View>
                     <View style={styles.row2}>
@@ -393,14 +397,14 @@ export default function EditorScreen({
                         value={item.startDate}
                         onChangeText={(v) => updateListItem('experience', idx, 'startDate', v)}
                         placeholder="Start (e.g. Jan 2024)"
-                        placeholderTextColor={theme.inkMuted}
+                        placeholderTextColor={theme.inkPlaceholder}
                       />
                       <TextInput
                         style={[styles.input, styles.half]}
                         value={item.endDate}
                         onChangeText={(v) => updateListItem('experience', idx, 'endDate', v)}
                         placeholder="End (e.g. Present)"
-                        placeholderTextColor={theme.inkMuted}
+                        placeholderTextColor={theme.inkPlaceholder}
                       />
                     </View>
                     <TextInput
@@ -409,7 +413,7 @@ export default function EditorScreen({
                       value={item.description}
                       onChangeText={(v) => updateListItem('experience', idx, 'description', v)}
                       placeholder={'- Key achievement 1\n- Key achievement 2'}
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                   </View>
                 ))
@@ -454,7 +458,7 @@ export default function EditorScreen({
                       value={item.name}
                       onChangeText={(v) => updateListItem('projects', idx, 'name', v)}
                       placeholder={track.placeholders?.projectName || 'Project Name'}
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                     <TextInput
                       style={[styles.input, styles.textarea]}
@@ -462,7 +466,7 @@ export default function EditorScreen({
                       value={item.description}
                       onChangeText={(v) => updateListItem('projects', idx, 'description', v)}
                       placeholder={'- What you built and the measurable impact'}
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                   </View>
                 ))
@@ -517,14 +521,14 @@ export default function EditorScreen({
                       value={item.school}
                       onChangeText={(v) => updateListItem('education', idx, 'school', v)}
                       placeholder="School / University"
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                     <TextInput
                       style={styles.input}
                       value={item.degree}
                       onChangeText={(v) => updateListItem('education', idx, 'degree', v)}
                       placeholder="Degree / Course"
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                     <View style={styles.row2}>
                       <TextInput
@@ -532,14 +536,14 @@ export default function EditorScreen({
                         value={item.startDate}
                         onChangeText={(v) => updateListItem('education', idx, 'startDate', v)}
                         placeholder="Start Year"
-                        placeholderTextColor={theme.inkMuted}
+                        placeholderTextColor={theme.inkPlaceholder}
                       />
                       <TextInput
                         style={[styles.input, styles.half]}
                         value={item.endDate}
                         onChangeText={(v) => updateListItem('education', idx, 'endDate', v)}
                         placeholder="End Year"
-                        placeholderTextColor={theme.inkMuted}
+                        placeholderTextColor={theme.inkPlaceholder}
                       />
                     </View>
                     <TextInput
@@ -547,7 +551,7 @@ export default function EditorScreen({
                       value={item.description}
                       onChangeText={(v) => updateListItem('education', idx, 'description', v)}
                       placeholder="Honors, GPA, or relevant coursework"
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                   </View>
                 ))
@@ -590,7 +594,7 @@ export default function EditorScreen({
                       value={item.name}
                       onChangeText={(v) => updateListItem('certifications', idx, 'name', v)}
                       placeholder="Certification Name"
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                     <View style={styles.row2}>
                       <TextInput
@@ -598,14 +602,14 @@ export default function EditorScreen({
                         value={item.issuer}
                         onChangeText={(v) => updateListItem('certifications', idx, 'issuer', v)}
                         placeholder="Issuer (e.g. Cisco)"
-                        placeholderTextColor={theme.inkMuted}
+                        placeholderTextColor={theme.inkPlaceholder}
                       />
                       <TextInput
                         style={[styles.input, styles.half]}
                         value={item.date}
                         onChangeText={(v) => updateListItem('certifications', idx, 'date', v)}
                         placeholder="Year (e.g. 2026)"
-                        placeholderTextColor={theme.inkMuted}
+                        placeholderTextColor={theme.inkPlaceholder}
                       />
                     </View>
                   </View>
@@ -630,7 +634,7 @@ export default function EditorScreen({
                   value={skillDraft}
                   onChangeText={setSkillDraft}
                   placeholder="Type skill(s), comma-separated"
-                  placeholderTextColor={theme.inkMuted}
+                  placeholderTextColor={theme.inkPlaceholder}
                   onSubmitEditing={handleAddSkill}
                 />
                 <Pressable style={styles.addBtn} onPress={handleAddSkill}>
@@ -685,14 +689,14 @@ export default function EditorScreen({
                       value={item.language}
                       onChangeText={(v) => updateListItem('languages', idx, 'language', v)}
                       placeholder="Language"
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                     <TextInput
                       style={[styles.input, styles.half]}
                       value={item.proficiency}
                       onChangeText={(v) => updateListItem('languages', idx, 'proficiency', v)}
                       placeholder="Proficiency"
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                   </View>
                 </View>
@@ -740,7 +744,7 @@ export default function EditorScreen({
                   })
                 }
                 placeholder="Section Heading (e.g. Awards & Organizations)"
-                placeholderTextColor={theme.inkMuted}
+                placeholderTextColor={theme.inkPlaceholder}
               />
 
               {(data.customSection?.items || []).map((item, idx) => (
@@ -772,7 +776,7 @@ export default function EditorScreen({
                       onChangeData({ ...data, customSection: { ...data.customSection, items } });
                     }}
                     placeholder="Title"
-                    placeholderTextColor={theme.inkMuted}
+                    placeholderTextColor={theme.inkPlaceholder}
                   />
                   <View style={styles.row2}>
                     <TextInput
@@ -785,7 +789,7 @@ export default function EditorScreen({
                         onChangeData({ ...data, customSection: { ...data.customSection, items } });
                       }}
                       placeholder="Organization / Subtitle"
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                     <TextInput
                       style={[styles.input, styles.half]}
@@ -797,7 +801,7 @@ export default function EditorScreen({
                         onChangeData({ ...data, customSection: { ...data.customSection, items } });
                       }}
                       placeholder="Year"
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                   </View>
                 </View>
@@ -842,7 +846,7 @@ export default function EditorScreen({
                     value={item.name}
                     onChangeText={(v) => updateListItem('references', idx, 'name', v)}
                     placeholder="Full Name"
-                    placeholderTextColor={theme.inkMuted}
+                    placeholderTextColor={theme.inkPlaceholder}
                   />
                   <View style={styles.row2}>
                     <TextInput
@@ -850,14 +854,14 @@ export default function EditorScreen({
                       value={item.role}
                       onChangeText={(v) => updateListItem('references', idx, 'role', v)}
                       placeholder="Position / Role"
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                     <TextInput
                       style={[styles.input, styles.half]}
                       value={item.company}
                       onChangeText={(v) => updateListItem('references', idx, 'company', v)}
                       placeholder="Company / School"
-                      placeholderTextColor={theme.inkMuted}
+                      placeholderTextColor={theme.inkPlaceholder}
                     />
                   </View>
                   <TextInput
@@ -865,7 +869,7 @@ export default function EditorScreen({
                     value={item.contact}
                     onChangeText={(v) => updateListItem('references', idx, 'contact', v)}
                     placeholder="Email or Phone"
-                    placeholderTextColor={theme.inkMuted}
+                    placeholderTextColor={theme.inkPlaceholder}
                   />
                 </View>
               ))}

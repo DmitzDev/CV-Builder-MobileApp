@@ -1,0 +1,97 @@
+import { StyleSheet } from 'react-native';
+
+export const createStyles = (theme) =>
+  StyleSheet.create({
+    backdrop: {
+      flex: 1,
+      backgroundColor: theme.backdrop,
+      justifyContent: 'flex-end',
+    },
+    sheet: {
+      backgroundColor: theme.bgSurface,
+      borderTopLeftRadius: 22,
+      borderTopRightRadius: 22,
+      borderTopWidth: 1,
+      borderColor: theme.border,
+      paddingHorizontal: 18,
+      paddingTop: 14,
+      paddingBottom: 28,
+    },
+    handle: {
+      width: 36,
+      height: 4,
+      borderRadius: 99,
+      backgroundColor: theme.borderStrong,
+      alignSelf: 'center',
+      marginBottom: 14,
+    },
+    headerRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      gap: 12,
+      marginBottom: 16,
+    },
+    eyebrow: {
+      fontSize: 10.5,
+      fontWeight: '800',
+      letterSpacing: 1,
+      color: theme.inkMuted,
+      marginBottom: 2,
+    },
+    heading: {
+      fontSize: 18,
+      fontWeight: '800',
+      color: theme.ink,
+      letterSpacing: -0.3,
+    },
+    closeBtn: {
+      width: 34,
+      height: 34,
+      borderRadius: 9,
+      backgroundColor: theme.bgSubtle,
+      borderWidth: 1,
+      borderColor: theme.border,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    actions: {
+      gap: 10,
+    },
+    primaryAction: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      backgroundColor: theme.primaryBg,
+      borderRadius: 12,
+      paddingHorizontal: 15,
+      paddingVertical: 15,
+    },
+    rowAction: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      backgroundColor: theme.bgSubtle,
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: theme.border,
+      paddingHorizontal: 15,
+      paddingVertical: 14,
+    },
+    actionLeft: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 12,
+      flex: 1,
+    },
+    primaryTitle: {
+      fontSize: 15,
+      fontWeight: '800',
+      color: theme.primaryText,
+    },
+    rowTitle: {
+      fontSize: 14.5,
+      fontWeight: '700',
+      color: theme.ink,
+    },
+  });

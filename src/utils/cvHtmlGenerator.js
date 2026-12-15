@@ -108,7 +108,10 @@ function getDensityVars(density) {
  * Generates a 100% OFFLINE, self-contained A4 HTML document (zero CDN requests).
  * Used identically by both Live WebView Preview and native expo-print Vector PDF export.
  */
-export function generateCVHtml(profile, { previewMode = false } = {}) {
+export function generateCVHtml(
+  profile,
+  { previewMode = false, darkCanvas = false, zoomFactor = 1 } = {}
+) {
   const {
     data = {},
     template = 'single',
@@ -428,11 +431,14 @@ export function generateCVHtml(profile, { previewMode = false } = {}) {
       </div>`;
   }
 
+  const canvasBg = darkCanvas ? '#0e1015' : '#e2e8f0';
+  const canvasDot = darkCanvas ? '#1e2330' : '#cbd5e1';
+
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=3.0" />
 <style>
   @page {
     size: A4 portrait;
@@ -440,28 +446,80 @@ export function generateCVHtml(profile, { previewMode = false } = {}) {
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    background: ${previewMode ? '#e4e4e7' : '#ffffff'};
+    width: 100%;
+    background-color: ${previewMode ? canvasBg : '#ffffff'};
+    ${
+      previewMode
+        ? `background-image: radial-gradient(${canvasDot} 1px, transparent 1px);
+           background-size: 16px 16px;`
+        : ''
+    }
     color: #0f172a;
     font-family: ${fontStack};
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
   ${
     previewMode
       ? `body {
-          display: flex;
-          justify-content: center;
-          padding: 16px 10px 28px;
           min-height: 100vh;
+          overflow-x: auto;
+          overflow-y: auto;
+          -webkit-overflow-scrolling: touch;
+        }
+        .cv-preview-viewport {
+          min-width: 100%;
+          padding: 14px 12px 32px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .cv-preview-viewport.is-zoomed {
+          align-items: flex-start;
+        }
+        .cv-preview-stage {
+          position: relative;
+          flex-shrink: 0;
+          width: 340px;
+          height: 481px;
+        }
+        .cv-page-guide {
+          position: absolute;
+          left: 0;
+          right: 0;
+          border-top: 1.5px dashed #94a3b8;
+          pointer-events: none;
+          z-index: 5;
+          display: flex;
+          justify-content: flex-end;
+        }
+        .cv-page-guide span {
+          font-size: 9px;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+          background: #0f172a;
+          color: #ffffff;
+          padding: 1px 6px;
+          border-radius: 0 0 4px 4px;
         }`
       : ''
   }
   .cv-sheet {
     width: 794px;
+    min-width: 794px;
+    max-width: 794px;
     min-height: 1123px;
+    flex-shrink: 0;
     background: #ffffff;
     color: #0f172a;
-    ${previewMode ? 'box-shadow: 0 10px 30px rgba(9,9,11,0.18); transform-origin: top center;' : ''}
+    ${
+      previewMode
+        ? 'position: absolute; top: 0; left: 0; transform-origin: top left; border-radius: 2px; box-shadow: 0 10px 28px rgba(0,0,0,0.22), 0 1px 4px rgba(0,0,0,0.12);'
+        : ''
+    }
   }
   .cv-tpl-single, .cv-tpl-minimal {
     padding: ${previewMode ? `${dv.padY} ${dv.padX}` : `0 ${dv.padX}`};
@@ -647,27 +705,78 @@ export function generateCVHtml(profile, { previewMode = false } = {}) {
 ${
   previewMode
     ? `<script>
-        function fitSheet() {
+        var A4_W = 794;
+        var A4_H = 1123;
+        var currentZoom = ${Number(zoomFactor) || 1};
+
+        function fitSheet(nextZoom) {
+          if (typeof nextZoom === 'number' && !isNaN(nextZoom)) {
+            currentZoom = nextZoom;
+          }
           var sheet = document.querySelector('.cv-sheet');
-          if (!sheet) return;
-          var vw = window.innerWidth - 20;
-          var scale = Math.min(1, vw / 794);
+          var stage = document.getElementById('cv-stage');
+          var viewport = document.getElementById('cv-viewport');
+          var guides = document.getElementById('cv-page-guides');
+          if (!sheet || !stage || !viewport) return;
+
+          var availW = Math.max(240, (document.documentElement.clientWidth || window.innerWidth) - 24);
+          var fitScale = Math.min(1, availW / A4_W);
+          var scale = fitScale * currentZoom;
+
           sheet.style.transform = 'scale(' + scale + ')';
-          sheet.style.marginBottom = '-' + Math.round(sheet.scrollHeight * (1 - scale)) + 'px';
-          var pages = Math.max(1, Math.ceil((sheet.scrollHeight - 20) / 1123));
+
+          var rawH = Math.max(A4_H, Math.ceil(sheet.scrollHeight));
+          var scaledW = Math.round(A4_W * scale);
+          var scaledH = Math.round(rawH * scale);
+
+          stage.style.width = scaledW + 'px';
+          stage.style.height = scaledH + 'px';
+
+          if (scaledW > availW + 2) {
+            viewport.classList.add('is-zoomed');
+          } else {
+            viewport.classList.remove('is-zoomed');
+          }
+
+          var pages = Math.max(1, Math.ceil((rawH - 14) / A4_H));
+          if (guides) {
+            var guideHtml = '';
+            for (var p = 1; p < pages; p++) {
+              var topPx = Math.round(p * A4_H * scale);
+              guideHtml += '<div class="cv-page-guide" style="top:' + topPx + 'px"><span>Page ' + (p + 1) + '</span></div>';
+            }
+            guides.innerHTML = guideHtml;
+          }
+
           if (window.ReactNativeWebView) {
             window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'metrics', pages: pages }));
           }
         }
-        window.addEventListener('load', fitSheet);
-        window.addEventListener('resize', fitSheet);
-        setTimeout(fitSheet, 120);
+
+        window.setPreviewZoom = function(z) {
+          fitSheet(z);
+        };
+
+        window.addEventListener('DOMContentLoaded', function() { fitSheet(); });
+        window.addEventListener('load', function() { fitSheet(); });
+        window.addEventListener('resize', function() { fitSheet(); });
+        setTimeout(function() { fitSheet(); }, 80);
+        setTimeout(function() { fitSheet(); }, 250);
       </script>`
     : ''
 }
 </head>
 <body>
-  ${bodyMarkup}
+  ${
+    previewMode
+      ? `<div class="cv-preview-viewport" id="cv-viewport">
+           <div class="cv-preview-stage" id="cv-stage">
+             ${bodyMarkup}
+             <div id="cv-page-guides"></div>
+           </div>
+         </div>`
+      : bodyMarkup
+  }
 </body>
 </html>`;
 }

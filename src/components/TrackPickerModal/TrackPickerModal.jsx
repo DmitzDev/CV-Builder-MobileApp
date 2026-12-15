@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { X } from 'lucide-react-native';
-import { TRACK_LIST } from '../../data/careerTracks';
+import { CAREER_TRACK_LIST } from '../../data/careerTracks';
 import { createStyles } from './TrackPickerModal.styles';
 
 export default function TrackPickerModal({
   visible,
   mode = 'new',
+  activeTrackId,
   theme,
   onSelectTrack,
   onClose,
@@ -54,21 +55,26 @@ export default function TrackPickerModal({
           )}
 
           <ScrollView contentContainerStyle={styles.list} showsVerticalScrollIndicator={false}>
-            {TRACK_LIST.map((track) => (
-              <Pressable
-                key={track.id}
-                style={styles.card}
-                onPress={() => onSelectTrack(track.id, useSample)}
-              >
-                <View style={styles.cardTop}>
-                  <Text style={styles.cardTitle}>{track.name}</Text>
-                  <View style={styles.badge}>
-                    <Text style={styles.badgeText}>{track.badge}</Text>
+            {CAREER_TRACK_LIST.map((track) => {
+              const isCurrent = mode === 'switch' && track.id === activeTrackId;
+              return (
+                <Pressable
+                  key={track.id}
+                  style={[styles.card, isCurrent && styles.cardActive]}
+                  onPress={() => onSelectTrack(track.id, useSample)}
+                >
+                  <View style={styles.cardTop}>
+                    <Text style={styles.cardTitle}>{track.name}</Text>
+                    <View style={[styles.badge, isCurrent && styles.badgeActive]}>
+                      <Text style={[styles.badgeText, isCurrent && styles.badgeTextActive]}>
+                        {isCurrent ? 'ACTIVE' : track.badge}
+                      </Text>
+                    </View>
                   </View>
-                </View>
-                <Text style={styles.cardDesc}>{track.description}</Text>
-              </Pressable>
-            ))}
+                  <Text style={styles.cardDesc}>{track.description}</Text>
+                </Pressable>
+              );
+            })}
           </ScrollView>
         </View>
       </View>

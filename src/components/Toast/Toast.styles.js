@@ -12,7 +12,7 @@ export const createStyles = (theme) =>
       pointerEvents: 'none',
     },
     pill: {
-      backgroundColor: theme.ink,
+      backgroundColor: theme.toastBg,
       paddingHorizontal: 16,
       paddingVertical: 11,
       borderRadius: 12,
@@ -20,8 +20,8 @@ export const createStyles = (theme) =>
       borderWidth: 1,
       borderColor: theme.borderStrong,
       shadowColor: '#000',
-      shadowOpacity: 0.22,
-      shadowRadius: 12,
+      shadowOpacity: 0.28,
+      shadowRadius: 14,
       shadowOffset: { width: 0, height: 6 },
       elevation: 6,
     },
@@ -30,7 +30,7 @@ export const createStyles = (theme) =>
       borderColor: '#dc2626',
     },
     text: {
-      color: theme.mode === 'dark' ? '#09090b' : '#ffffff',
+      color: theme.toastText,
       fontSize: 13,
       fontWeight: '700',
       textAlign: 'center',
